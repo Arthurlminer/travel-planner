@@ -33,3 +33,7 @@ PWA para planejamento de viagens com armazenamento local no dispositivo.
 3. Sugestão de ordem por proximidade e transporte público.
 4. Exportação PDF e impressão.
 5. Migração opcional para sincronização em nuvem, caso desejada no futuro.
+
+
+## Correção 1.0.1 — ícones
+Os caminhos dos ícones foram ajustados para corresponder aos arquivos `icon-192.png` e `icon-512.png` localizados na raiz do repositório. O cache do service worker foi atualizado para `travel-planner-v1.1`.
