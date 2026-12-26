@@ -1,15 +1,13 @@
-TRAVEL PLANNER — CORREÇÃO VISUAL 2.3
+TRAVEL PLANNER — INTERFACE 3.0
+Arquivos para substituir na raiz do repositório:
+- index.html
+- styles.css
+- sw.js
 
-Este pacote corrige a folha de estilos incompleta que causou a página sem formatação.
+Mantenha app.js, manifest.webmanifest e os ícones atuais.
+A interface foi reconstruída mantendo os IDs e formulários usados pelo app.js atual.
+Os dados permanecem na chave localStorage "travelPlanner.v1".
 
-Substitua no GitHub:
-1. styles.css (substituir o arquivo existente)
-2. sw.js (substituir o arquivo existente)
-3. Adicione dashboard.js na raiz do repositório
-
-Não substitua index.html nem app.js.
-O dashboard.js é incluído automaticamente pelo service worker atualizado.
-A chave localStorage travelPlanner.v1 é preservada.
-
-Antes de atualizar, exporte um backup JSON no app.
-Depois do commit, aguarde o GitHub Pages publicar e abra no Safari/atualize.
+IMPORTANTE: faça backup JSON antes de atualizar.
+Esta versão moderniza a interface e mantém roteiro, lugares, hospedagens, mapa com links Google Maps, backup/importação e tema. O mapa ainda é ilustrativo; a integração de mapas geográficos reais por cidade será uma etapa separada.
+Após o commit, aguarde o GitHub Pages e reabra o app no Safari.
