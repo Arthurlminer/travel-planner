@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#102b4e">
+  <meta name="theme-color" content="#f7f3ed">
   <meta name="description" content="Planeje viagens, hospedagens, atrações e roteiros em um só lugar.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
@@ -14,138 +14,36 @@
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand">
-        <img src="icon-192.png" alt="" class="brand-icon">
-        <div><div class="brand-name">Travel Planner</div><div class="brand-sub">Suas viagens, no seu ritmo</div></div>
-      </div>
+      <div class="brand"><img src="icon-192.png" alt="" class="brand-icon"><div><div class="brand-name">Travel Planner</div><div class="brand-sub">Suas viagens, no seu ritmo</div></div></div>
       <button class="icon-btn" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">◐</button>
     </header>
-
     <main>
       <section class="view active" id="view-home">
-        <div class="hero">
-          <div class="eyebrow">SEU PRÓXIMO DESTINO COMEÇA AQUI</div>
-          <h1>Vamos planejar<br><span>uma nova viagem?</span></h1>
-          <p>Organize destinos, hospedagens e passeios em um só lugar.</p>
-          <button class="primary-btn" id="newTripHero">＋ Criar viagem</button>
-        </div>
-        <div class="section-head"><div><div class="eyebrow">VISÃO GERAL</div><h2>Minhas viagens</h2></div><button class="text-btn" id="newTripTop">＋ Nova</button></div>
+        <div class="hero"><div class="eyebrow">SEU PRÓXIMO DESTINO COMEÇA AQUI</div><h1>Vamos planejar<br><span>uma nova viagem?</span></h1><p>Organize destinos, hospedagens e passeios em um só lugar.</p><button class="primary-btn" id="newTripHero">＋ Criar viagem</button></div>
+        <div class="section-head"><div><div class="eyebrow">SUA COLEÇÃO</div><h2>Minhas viagens</h2></div><button class="text-btn" id="newTripTop">＋ Nova</button></div>
         <div id="tripList" class="trip-grid"></div>
         <div class="empty-state" id="emptyTrips"><div class="empty-icon">✈</div><h3>Sua próxima aventura começa aqui</h3><p>Crie sua primeira viagem para começar a adicionar cidades, hotéis e atrações.</p><button class="primary-btn" id="emptyCreate">Criar minha primeira viagem</button></div>
         <div class="local-note"><span>🔒</span><div><strong>Seus dados ficam neste dispositivo.</strong><small>Faça backups regularmente para não perder seu planejamento.</small></div></div>
       </section>
-
       <section class="view" id="view-trip">
         <button class="back-btn" data-go="home">← Todas as viagens</button>
-        <div class="trip-banner" id="tripBanner">
-          <div class="eyebrow">PLANEJAMENTO DA VIAGEM</div><h1 id="tripTitle">Viagem</h1><p id="tripMeta"></p>
-          <div class="banner-actions"><button class="light-btn" id="editTrip">Editar viagem</button><button class="light-outline-btn" id="shareTrip">Compartilhar</button></div>
-        </div>
+        <div class="trip-banner" id="tripBanner"><div class="eyebrow">PLANEJAMENTO DA VIAGEM</div><h1 id="tripTitle">Viagem</h1><p id="tripMeta"></p><div class="banner-actions"><button class="light-btn" id="editTrip">Editar viagem</button><button class="light-outline-btn" id="shareTrip">Compartilhar</button></div></div>
         <div class="stats-row" id="tripStats"></div>
-        <div class="tabbar" id="tripTabs">
-          <button class="tab active" data-tab="itinerary">Roteiro</button>
-          <button class="tab" data-tab="places">Lugares</button>
-          <button class="tab" data-tab="stays">Hospedagens</button>
-          <button class="tab" data-tab="map">Mapa</button>
-        </div>
-        <div class="trip-panel active" id="panel-itinerary">
-          <div class="section-head"><div><div class="eyebrow">DIA A DIA</div><h2>Seu roteiro</h2></div><button class="primary-small" id="addDay">＋ Dia</button></div>
-          <div id="dayList"></div>
-        </div>
-        <div class="trip-panel" id="panel-places">
-          <div class="section-head"><div><div class="eyebrow">PONTOS DE INTERESSE</div><h2>Lugares da viagem</h2></div><button class="primary-small" id="addPlace">＋ Lugar</button></div>
-          <div id="placeList" class="item-list"></div>
-        </div>
-        <div class="trip-panel" id="panel-stays">
-          <div class="section-head"><div><div class="eyebrow">ONDE VOCÊ VAI FICAR</div><h2>Hospedagens</h2></div><button class="primary-small" id="addStay">＋ Hospedagem</button></div>
-          <div id="stayList" class="item-list"></div>
-        </div>
-        <div class="trip-panel" id="panel-map">
-          <div class="section-head"><div><div class="eyebrow">VISÃO GEOGRÁFICA</div><h2>Mapa da viagem</h2></div></div>
-          <div class="map-card"><div class="map-visual"><div class="map-orbit orbit-one"></div><div class="map-orbit orbit-two"></div><span class="map-pin pin-a">●</span><span class="map-pin pin-b">●</span><span class="map-pin pin-c">●</span><span class="map-label">SEUS DESTINOS</span><span class="map-road road-one"></span><span class="map-road road-two"></span></div><div class="map-caption"><strong>Seus lugares em um só mapa</strong><p>Abra cada endereço no Google Maps para ver localização, transporte e rotas.</p><div id="mapPlaceLinks"></div></div></div>
-          <p class="hint">O mapa interativo e a busca automática de locais serão integrados em uma próxima versão. Nesta versão, os links abrem diretamente no Google Maps.</p>
-        </div>
+        <div class="tabbar" id="tripTabs"><button class="tab active" data-tab="itinerary">Roteiro</button><button class="tab" data-tab="places">Lugares</button><button class="tab" data-tab="stays">Hospedagens</button><button class="tab" data-tab="map">Mapa</button></div>
+        <div class="trip-panel active" id="panel-itinerary"><div class="section-head"><div><div class="eyebrow">DIA A DIA</div><h2>Seu roteiro</h2></div><button class="primary-small" id="addDay">＋ Dia</button></div><div id="dayList"></div></div>
+        <div class="trip-panel" id="panel-places"><div class="section-head"><div><div class="eyebrow">PONTOS DE INTERESSE</div><h2>Lugares da viagem</h2></div><button class="primary-small" id="addPlace">＋ Lugar</button></div><div id="placeList" class="item-list"></div></div>
+        <div class="trip-panel" id="panel-stays"><div class="section-head"><div><div class="eyebrow">ONDE VOCÊ VAI FICAR</div><h2>Hospedagens</h2></div><button class="primary-small" id="addStay">＋ Hospedagem</button></div><div id="stayList" class="item-list"></div></div>
+        <div class="trip-panel" id="panel-map"><div class="section-head"><div><div class="eyebrow">VISÃO GEOGRÁFICA</div><h2>Mapa da viagem</h2></div></div><div class="map-card"><div class="map-visual"><div class="map-orbit orbit-one"></div><div class="map-orbit orbit-two"></div><span class="map-pin pin-a">●</span><span class="map-pin pin-b">●</span><span class="map-pin pin-c">●</span><span class="map-label">SEUS DESTINOS</span><span class="map-road road-one"></span><span class="map-road road-two"></span></div><div class="map-caption"><strong>Seus lugares em um só mapa</strong><p>Abra cada endereço no Google Maps para ver localização, transporte e rotas.</p><div id="mapPlaceLinks"></div></div></div><p class="hint">O mapa interativo e a busca automática de locais serão integrados em uma próxima versão. Nesta versão, os links abrem diretamente no Google Maps.</p></div>
       </section>
     </main>
-
-    <nav class="bottom-nav">
-      <button class="nav-item active" data-go="home"><span>⌂</span><small>Início</small></button>
-      <button class="nav-item" id="navTrips"><span>▣</span><small>Viagens</small></button>
-      <button class="nav-item" id="navBackup"><span>⇧</span><small>Backup</small></button>
-      <button class="nav-item" id="navSettings"><span>⚙</span><small>Ajustes</small></button>
-    </nav>
+    <nav class="bottom-nav"><button class="nav-item active" data-go="home"><span>⌂</span><small>Início</small></button><button class="nav-item" id="navTrips"><span>▤</span><small>Viagens</small></button><button class="nav-item" id="navBackup"><span>▧</span><small>Backup</small></button><button class="nav-item" id="navSettings"><span>⚙</span><small>Ajustes</small></button></nav>
   </div>
-
-  <dialog id="tripDialog" class="modal">
-    <form id="tripForm" method="dialog">
-      <div class="modal-head"><div><div class="eyebrow">NOVO PLANEJAMENTO</div><h2 id="tripDialogTitle">Criar viagem</h2></div><button type="button" class="close-btn" data-close="tripDialog">×</button></div>
-      <input type="hidden" id="tripId">
-      <label>Nome da viagem<input id="tripName" required placeholder="Ex.: Férias na Europa"></label>
-      <div class="form-row"><label>Destino principal<input id="tripDestination" placeholder="Ex.: Itália"></label><label>Viajantes<input id="tripTravelers" type="number" min="1" value="1"></label></div>
-      <div class="form-row"><label>Data de início<input id="tripStart" type="date"></label><label>Data de término<input id="tripEnd" type="date"></label></div>
-      <label>Descrição ou observações<textarea id="tripNotes" rows="3" placeholder="O que você não quer esquecer?"></textarea></label>
-      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="tripDialog">Cancelar</button><button class="primary-btn" type="submit">Salvar viagem</button></div>
-    </form>
-  </dialog>
-
-  <dialog id="placeDialog" class="modal">
-    <form id="placeForm" method="dialog">
-      <div class="modal-head"><div><div class="eyebrow">PONTO DE INTERESSE</div><h2 id="placeDialogTitle">Adicionar lugar</h2></div><button type="button" class="close-btn" data-close="placeDialog">×</button></div>
-      <input type="hidden" id="placeId">
-      <label>Nome do lugar<input id="placeName" required placeholder="Ex.: Museu do Louvre"></label>
-      <div class="form-row"><label>Categoria<select id="placeCategory"><option>Atração</option><option>Restaurante</option><option>Compras</option><option>Passeio</option><option>Transporte</option><option>Outro</option></select></label><label>Cidade<input id="placeCity" placeholder="Cidade"></label></div>
-      <label>Endereço<input id="placeAddress" placeholder="Endereço completo"></label>
-      <label>Link do Google Maps<input id="placeUrl" type="url" placeholder="Cole aqui o link compartilhado"></label>
-      <label>Observações<textarea id="placeNotes" rows="2" placeholder="Ingressos, horários, dicas..."></textarea></label>
-      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="placeDialog">Cancelar</button><button class="primary-btn" type="submit">Salvar lugar</button></div>
-    </form>
-  </dialog>
-
-  <dialog id="stayDialog" class="modal">
-    <form id="stayForm" method="dialog">
-      <div class="modal-head"><div><div class="eyebrow">HOSPEDAGEM</div><h2 id="stayDialogTitle">Adicionar hospedagem</h2></div><button type="button" class="close-btn" data-close="stayDialog">×</button></div>
-      <input type="hidden" id="stayId">
-      <label>Nome da hospedagem<input id="stayName" required placeholder="Nome do hotel ou apartamento"></label>
-      <label>Endereço<input id="stayAddress" placeholder="Endereço completo"></label>
-      <div class="form-row"><label>Check-in<input id="stayCheckin" type="date"></label><label>Check-out<input id="stayCheckout" type="date"></label></div>
-      <label>Link do Google Maps ou site<input id="stayUrl" type="url" placeholder="https://..."></label>
-      <label>Observações<textarea id="stayNotes" rows="2"></textarea></label>
-      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="stayDialog">Cancelar</button><button class="primary-btn" type="submit">Salvar hospedagem</button></div>
-    </form>
-  </dialog>
-
-  <dialog id="dayDialog" class="modal">
-    <form id="dayForm" method="dialog">
-      <div class="modal-head"><div><div class="eyebrow">ROTEIRO DIÁRIO</div><h2 id="dayDialogTitle">Adicionar dia</h2></div><button type="button" class="close-btn" data-close="dayDialog">×</button></div>
-      <input type="hidden" id="dayId">
-      <label>Título do dia<input id="dayTitle" required placeholder="Ex.: Centro histórico"></label>
-      <label>Data<input id="dayDate" type="date"></label>
-      <label>Cidade<input id="dayCity" placeholder="Cidade deste dia"></label>
-      <label>Observações<textarea id="dayNotes" rows="2"></textarea></label>
-      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="dayDialog">Cancelar</button><button class="primary-btn" type="submit">Salvar dia</button></div>
-    </form>
-  </dialog>
-
-  <dialog id="eventDialog" class="modal">
-    <form id="eventForm" method="dialog">
-      <div class="modal-head"><div><div class="eyebrow">ATIVIDADE DO DIA</div><h2 id="eventDialogTitle">Adicionar atividade</h2></div><button type="button" class="close-btn" data-close="eventDialog">×</button></div>
-      <input type="hidden" id="eventId"><input type="hidden" id="eventDayId">
-      <label>Atividade<input id="eventName" required placeholder="Ex.: Visitar o museu"></label>
-      <div class="form-row"><label>Horário<input id="eventTime" type="time"></label><label>Lugar<select id="eventPlace"><option value="">Sem lugar vinculado</option></select></label></div>
-      <label>Observações<textarea id="eventNotes" rows="2"></textarea></label>
-      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="eventDialog">Cancelar</button><button class="primary-btn" type="submit">Salvar atividade</button></div>
-    </form>
-  </dialog>
-
-  <dialog id="settingsDialog" class="modal">
-    <div class="modal-head"><div><div class="eyebrow">PREFERÊNCIAS</div><h2>Ajustes</h2></div><button class="close-btn" data-close="settingsDialog">×</button></div>
-    <div class="settings-row"><div><strong>Aparência</strong><small>Escolha como o aplicativo será exibido.</small></div><select id="themeSelect"><option value="system">Automática</option><option value="light">Clara</option><option value="dark">Escura</option></select></div>
-    <div class="settings-row"><div><strong>Dados e privacidade</strong><small>As informações são salvas neste dispositivo.</small></div><span class="secure-pill">● Local</span></div>
-    <div class="settings-row"><div><strong>Versão</strong><small>Travel Planner 1.0.0</small></div></div>
-    <div class="modal-actions"><button class="primary-btn" data-close="settingsDialog">Concluir</button></div>
-  </dialog>
-
-  <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
+  <dialog id="tripDialog" class="modal"><form id="tripForm" method="dialog"><div class="modal-head"><div><div class="eyebrow">NOVO PLANEJAMENTO</div><h2 id="tripDialogTitle">Criar viagem</h2></div><button type="button" class="close-btn" data-close="tripDialog">×</button></div><input type="hidden" id="tripId"><label>Nome da viagem<input id="tripName" required placeholder="Ex.: Férias na Europa"></label><div class="form-row"><label>Destino principal<input id="tripDestination" placeholder="Ex.: Itália"></label><label>Viajantes<input id="tripTravelers" type="number" min="1" value="1"></label></div><div class="form-row"><label>Data de início<input id="tripStart" type="date"></label><label>Data de término<input id="tripEnd" type="date"></label></div><label>Descrição ou observações<textarea id="tripNotes" rows="3" placeholder="O que você não quer esquecer?"></textarea></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close="tripDialog">Cancelar</button><button class="primary-btn" type="submit">Salvar viagem</button></div></form></dialog>
+  <dialog id="placeDialog" class="modal"><form id="placeForm" method="dialog"><div class="modal-head"><div><div class="eyebrow">PONTO DE INTERESSE</div><h2 id="placeDialogTitle">Adicionar lugar</h2></div><button type="button" class="close-btn" data-close="placeDialog">×</button></div><input type="hidden" id="placeId"><label>Nome do lugar<input id="placeName" required placeholder="Ex.: Museu do Louvre"></label><div class="form-row"><label>Categoria<select id="placeCategory"><option>Atração</option><option>Restaurante</option><option>Compras</option><option>Passeio</option><option>Transporte</option><option>Outro</option></select></label><label>Cidade<input id="placeCity" placeholder="Cidade"></label></div><label>Endereço<input id="placeAddress" placeholder="Endereço completo"></label><label>Link do Google Maps<input id="placeUrl" type="url" placeholder="Cole aqui o link compartilhado"></label><label>Observações<textarea id="placeNotes" rows="2" placeholder="Ingressos, horários, dicas..."></textarea></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close="placeDialog">Cancelar</button><button class="primary-btn" type="submit">Salvar lugar</button></div></form></dialog>
+  <dialog id="stayDialog" class="modal"><form id="stayForm" method="dialog"><div class="modal-head"><div><div class="eyebrow">HOSPEDAGEM</div><h2 id="stayDialogTitle">Adicionar hospedagem</h2></div><button type="button" class="close-btn" data-close="stayDialog">×</button></div><input type="hidden" id="stayId"><label>Nome da hospedagem<input id="stayName" required placeholder="Nome do hotel ou apartamento"></label><label>Endereço<input id="stayAddress" placeholder="Endereço completo"></label><div class="form-row"><label>Check-in<input id="stayCheckin" type="date"></label><label>Check-out<input id="stayCheckout" type="date"></label></div><label>Link do Google Maps ou site<input id="stayUrl" type="url" placeholder="https://..."></label><label>Observações<textarea id="stayNotes" rows="2"></textarea></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close="stayDialog">Cancelar</button><button class="primary-btn" type="submit">Salvar hospedagem</button></div></form></dialog>
+  <dialog id="dayDialog" class="modal"><form id="dayForm" method="dialog"><div class="modal-head"><div><div class="eyebrow">ROTEIRO DIÁRIO</div><h2 id="dayDialogTitle">Adicionar dia</h2></div><button type="button" class="close-btn" data-close="dayDialog">×</button></div><input type="hidden" id="dayId"><label>Título do dia<input id="dayTitle" required placeholder="Ex.: Centro histórico"></label><label>Data<input id="dayDate" type="date"></label><label>Cidade<input id="dayCity" placeholder="Cidade deste dia"></label><label>Observações<textarea id="dayNotes" rows="2"></textarea></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close="dayDialog">Cancelar</button><button class="primary-btn" type="submit">Salvar dia</button></div></form></dialog>
+  <dialog id="eventDialog" class="modal"><form id="eventForm" method="dialog"><div class="modal-head"><div><div class="eyebrow">ATIVIDADE DO DIA</div><h2 id="eventDialogTitle">Adicionar atividade</h2></div><button type="button" class="close-btn" data-close="eventDialog">×</button></div><input type="hidden" id="eventId"><input type="hidden" id="eventDayId"><label>Atividade<input id="eventName" required placeholder="Ex.: Visitar o museu"></label><div class="form-row"><label>Horário<input id="eventTime" type="time"></label><label>Lugar<select id="eventPlace"><option value="">Sem lugar vinculado</option></select></label></div><label>Observações<textarea id="eventNotes" rows="2"></textarea></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close="eventDialog">Cancelar</button><button class="primary-btn" type="submit">Salvar atividade</button></div></form></dialog>
+  <dialog id="settingsDialog" class="modal"><div class="modal-head"><div><div class="eyebrow">PREFERÊNCIAS</div><h2>Ajustes</h2></div><button class="close-btn" data-close="settingsDialog">×</button></div><div class="settings-row"><div><strong>Aparência</strong><small>Escolha como o aplicativo será exibido.</small></div><select id="themeSelect"><option value="system">Automática</option><option value="light">Clara</option><option value="dark">Escura</option></select></div><div class="settings-row"><div><strong>Dados e privacidade</strong><small>As informações são salvas neste dispositivo.</small></div><span class="secure-pill">● Local</span></div><div class="settings-row"><div><strong>Versão</strong><small>Travel Planner 2.0.0</small></div></div><div class="modal-actions"><button class="primary-btn" data-close="settingsDialog">Concluir</button></div></dialog>
+  <div class="toast" id="toast" role="status"></div><script src="app.js"></script>
 </body>
 </html>
