@@ -1,0 +1,17 @@
+CORREÇÃO DO CACHE — TRAVEL PLANNER
+
+1. No repositório Arthurlminer/travel-planner, abra o arquivo sw.js.
+2. Substitua o arquivo inteiro pelo sw.js deste pacote.
+3. Faça commit na branch main.
+4. Aguarde cerca de 2 minutos.
+5. No Safari, abra https://arthurlminer.github.io/travel-planner/ e atualize a página.
+6. Feche a aba e abra novamente se ainda aparecer a tela anterior.
+
+Este Service Worker:
+- instala um cache com nome novo;
+- apaga caches antigos do aplicativo;
+- deixa de injetar dashboard.js;
+- busca index.html, styles.css e app.js diretamente da rede;
+- NÃO apaga localStorage, IndexedDB nem a viagem Japão 2027.
+
+Não apague os dados do Safari e não desinstale o PWA.
