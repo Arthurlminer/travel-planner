@@ -1,19 +1,15 @@
-TRAVEL PLANNER — PACOTE DE ATUALIZAÇÃO DO DASHBOARD
+TRAVEL PLANNER — CORREÇÃO VISUAL 2.3
 
-Arquivos:
-- styles.css: substitui o CSS atual (layout novo creme/terracota, responsivo e modo escuro).
-- sw.js: substitui o service worker e atualiza o cache.
-- dashboard.js: novo arquivo; adiciona o dashboard, indicadores e destaque da próxima viagem.
+Este pacote corrige a folha de estilos incompleta que causou a página sem formatação.
 
-INSTALAÇÃO NO GITHUB:
-1. No repositório travel-planner, substitua styles.css pelo arquivo deste pacote.
-2. Substitua sw.js pelo arquivo deste pacote.
-3. Use Add file > Upload files para adicionar dashboard.js na raiz do repositório.
-4. Não substitua nem edite index.html ou app.js.
-5. Faça commit na branch main.
+Substitua no GitHub:
+1. styles.css (substituir o arquivo existente)
+2. sw.js (substituir o arquivo existente)
+3. Adicione dashboard.js na raiz do repositório
 
-IMPORTANTE:
-- O dashboard.js é carregado pelo service worker ao abrir a página; por isso não é necessário editar index.html.
-- Os dados continuam em localStorage com a chave travelPlanner.v1.
-- Faça um backup JSON pelo app antes de atualizar.
-- Depois do commit, abra o app no Safari e atualize. Se usar o ícone instalado, feche-o completamente e abra novamente.
+Não substitua index.html nem app.js.
+O dashboard.js é incluído automaticamente pelo service worker atualizado.
+A chave localStorage travelPlanner.v1 é preservada.
+
+Antes de atualizar, exporte um backup JSON no app.
+Depois do commit, aguarde o GitHub Pages publicar e abra no Safari/atualize.
