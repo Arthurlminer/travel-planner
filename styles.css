@@ -121,4 +121,548 @@ body{
   .hero{padding:23px 20px;border-radius:22px}
   .trip-grid{gap:10px}
   .trip-card{padding:13px}
+  
+/* TRAVEL PLANNER 2.0 — RENOVAÇÃO VISUAL */
+:root {
+  --bg: #f7f3ed;
+  --surface: #fffdfa;
+  --surface2: #f0e9df;
+  --text: #40372f;
+  --muted: #8c8176;
+  --line: #e8dfd4;
+  --navy: #58483e;
+  --blue: #ad684d;
+  --blue2: #f2e5dc;
+  --green: #78866c;
+  --shadow: 0 8px 26px rgba(70,52,39,.065);
+}
+
+:root[data-theme="dark"] {
+  --bg: #211e1b;
+  --surface: #2c2723;
+  --surface2: #39312b;
+  --text: #f2eae1;
+  --muted: #b9aa9c;
+  --line: #493e35;
+  --navy: #211a16;
+  --blue: #d49a7e;
+  --blue2: #49372e;
+  --green: #a8b394;
+  --shadow: 0 10px 28px rgba(0,0,0,.22);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+}
+
+.app-shell {
+  max-width: 900px;
+  padding-bottom: 100px;
+}
+
+.topbar {
+  height: 76px;
+  padding: 12px 24px;
+  background: var(--bg);
+  border: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+.brand-name {
+  font: 800 18px Manrope, sans-serif;
+  color: var(--text);
+}
+
+.brand-sub {
+  font-size: 11px;
+  letter-spacing: .2px;
+  color: var(--muted);
+}
+
+.icon-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+}
+
+.view {
+  padding: 24px;
+}
+
+/* DASHBOARD */
+
+.hero {
+  position: relative;
+  min-height: 245px;
+  padding: 30px;
+  border: 1px solid #eaded1;
+  border-radius: 28px;
+  color: #493a31;
+  overflow: hidden;
+  background: linear-gradient(
+    115deg,
+    #f4e9dc 0%,
+    #ead8c8 58%,
+    #dfc3ad 100%
+  );
+  box-shadow: var(--shadow);
+}
+
+.hero:after {
+  content: "✈";
+  position: absolute;
+  right: 24px;
+  bottom: 5px;
+  font-size: 110px;
+  color: rgba(126,83,59,.10);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.hero .eyebrow {
+  color: #9c624a;
+  letter-spacing: 1.6px;
+}
+
+.hero h1 {
+  position: relative;
+  z-index: 1;
+  font: 800 clamp(30px,7vw,43px)/1.08 Manrope,sans-serif;
+  color: #493a31;
+  max-width: 460px;
+  margin: 17px 0 12px;
+}
+
+.hero h1 span {
+  color: #a96549;
+}
+
+.hero p {
+  position: relative;
+  z-index: 1;
+  color: #75665a;
+  font-size: 14px;
+  max-width: 330px;
+  line-height: 1.55;
+}
+
+.hero .primary-btn {
+  position: relative;
+  z-index: 1;
+  background: #a96549;
+  border-radius: 14px;
+  padding: 14px 19px;
+}
+
+.section-head {
+  align-items: center;
+  margin: 30px 0 16px;
+}
+
+.section-head h2 {
+  font: 800 23px Manrope,sans-serif;
+  color: var(--text);
+  margin-top: 5px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #a96549;
+}
+
+.text-btn,
+.back-btn {
+  color: var(--blue);
+  font-size: 13px;
+}
+
+/* CARTÕES DE VIAGEM */
+
+.trip-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+}
+
+.trip-card {
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform .18s ease;
+}
+
+.trip-card:active {
+  transform: scale(.985);
+}
+
+.trip-emoji {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: #f3e6dc;
+  color: #a96549;
+}
+
+.trip-card h3 {
+  font: 750 16px Manrope,sans-serif;
+  color: var(--text);
+  margin: 14px 0 5px;
+}
+
+.trip-card p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.trip-card-footer {
+  font-size: 10px;
+  border-color: var(--line);
+  padding-top: 12px;
+}
+
+.more-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface2);
+}
+
+.empty-state {
+  border: 1px dashed #d9cabb;
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 34px 18px;
+}
+
+.empty-icon {
+  color: #ad684d;
+}
+
+.empty-state h3 {
+  font: 750 18px Manrope;
+  color: var(--text);
+}
+
+.empty-state p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* BOTÕES */
+
+.primary-btn,
+.primary-small {
+  background: #a96549;
+  color: #fff;
+  border: 0;
+  border-radius: 13px;
+  box-shadow: 0 5px 14px rgba(145,87,62,.15);
+}
+
+.primary-btn {
+  padding: 13px 18px;
+}
+
+.primary-small {
+  padding: 10px 14px;
+}
+
+.local-note {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--text);
+  padding: 15px;
+}
+
+.local-note small {
+  color: var(--muted);
+}
+
+/* DETALHES DA VIAGEM */
+
+.trip-banner {
+  border-radius: 25px;
+  padding: 25px;
+  background: linear-gradient(125deg,#665044,#a66b50);
+  box-shadow: var(--shadow);
+}
+
+.trip-banner h1 {
+  font: 800 29px Manrope;
+}
+
+.trip-banner p {
+  color: #f3e3d8;
+}
+
+.trip-banner .eyebrow {
+  color: #f2d4c2;
+}
+
+.light-btn {
+  border-radius: 12px;
+  color: #654a3c;
+}
+
+.light-outline-btn {
+  border-radius: 12px;
+}
+
+.stats-row {
+  gap: 10px;
+}
+
+.stat {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.stat strong {
+  font: 800 22px Manrope;
+  color: var(--text);
+}
+
+.stat small {
+  color: var(--muted);
+}
+
+/* ABAS E ROTEIRO */
+
+.tabbar {
+  background: var(--surface2);
+  padding: 5px;
+  border-radius: 16px;
+  gap: 4px;
+}
+
+.tab {
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.tab.active {
+  background: var(--surface);
+  color: #a96549;
+  box-shadow: 0 2px 8px rgba(70,52,39,.07);
+}
+
+.day-card,
+.item-card,
+.map-card {
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 17px;
+}
+
+.day-card h3,
+.item-card h3 {
+  font: 750 16px Manrope;
+  color: var(--text);
+}
+
+.day-date,
+.event-time {
+  color: #a96549;
+}
+
+.event-list {
+  border-color: #e6d8cb;
+}
+
+.event:before {
+  background: #b8795d;
+}
+
+.item-symbol {
+  background: #f3e6dc;
+  color: #a96549;
+  border-radius: 14px;
+}
+
+.item-content p,
+.day-card p {
+  color: var(--muted);
+}
+
+.mini-btn {
+  border-radius: 10px;
+  background: var(--surface2);
+  border-color: var(--line);
+}
+
+/* MAPA */
+
+.map-visual {
+  background-color: #e6e2d7;
+  background-image:
+    linear-gradient(
+      28deg,
+      transparent 46%,
+      rgba(255,255,255,.8) 47%,
+      rgba(255,255,255,.8) 48%,
+      transparent 49%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 44%,
+      rgba(255,255,255,.72) 45%,
+      rgba(255,255,255,.72) 46%,
+      transparent 47%
+    ),
+    linear-gradient(
+      70deg,
+      transparent 65%,
+      rgba(255,255,255,.65) 66%,
+      rgba(255,255,255,.65) 67%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse at 50% 55%,
+      #d9dfd1,
+      #c9d3c3 50%,
+      #b9c8b6
+    );
+}
+
+.map-pin {
+  color: #b56d51;
+  text-shadow: 0 2px 6px rgba(77,61,48,.2);
+}
+
+.map-label {
+  color: #fffaf4;
+  text-shadow: 0 1px 4px #6f7869;
+}
+
+/* NAVEGAÇÃO INFERIOR */
+
+.bottom-nav {
+  height: 78px;
+  width: min(100%,900px);
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(255,253,250,.96);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 24px rgba(70,52,39,.045);
+}
+
+:root[data-theme="dark"] .bottom-nav {
+  background: rgba(44,39,35,.96);
+}
+
+.nav-item {
+  min-width: 64px;
+  color: var(--muted);
+  gap: 4px;
+}
+
+.nav-item span {
+  font-size: 22px;
+}
+
+.nav-item small {
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.nav-item.active {
+  color: #a96549;
+}
+
+/* JANELAS E FORMULÁRIOS */
+
+.modal {
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.modal input,
+.modal textarea,
+.modal select {
+  background: var(--bg);
+  border-color: var(--line);
+  border-radius: 12px;
+}
+
+.modal input:focus,
+.modal textarea:focus,
+.modal select:focus {
+  border-color: #ad684d;
+}
+
+.toast {
+  background: #58483e;
+}
+
+/* RESPONSIVIDADE */
+
+@media(min-width:620px) {
+  .view {
+    padding: 30px;
+  }
+
+  .hero {
+    padding: 38px;
+    min-height: 270px;
+  }
+
+  .trip-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+  }
+}
+
+@media(max-width:420px) {
+  .view {
+    padding: 17px;
+  }
+
+  .topbar {
+    padding: 10px 17px;
+  }
+
+  .hero {
+    padding: 24px 21px;
+    min-height: 230px;
+    border-radius: 23px;
+  }
+
+  .hero:after {
+    right: 12px;
+    font-size: 82px;
+  }
+
+  .trip-grid {
+    gap: 10px;
+  }
+
+  .trip-card {
+    padding: 13px;
+  }
+
+  .section-head h2 {
+    font-size: 21px;
+  }
 }
