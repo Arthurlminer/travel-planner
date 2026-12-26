@@ -120,8 +120,9 @@ body{
   .view{padding:16px}
   .hero{padding:23px 20px;border-radius:22px}
   .trip-grid{gap:10px}
-  .trip-card{padding:13px}
-  
+  .trip-card{padding:13px
+  }
+}
 /* TRAVEL PLANNER 2.0 — RENOVAÇÃO VISUAL */
 :root {
   --bg: #f7f3ed;
