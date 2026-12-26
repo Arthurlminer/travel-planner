@@ -1,16 +1,19 @@
-TRAVEL PLANNER — INTERFACE RENOVADA
+TRAVEL PLANNER — PACOTE DE ATUALIZAÇÃO DO DASHBOARD
 
-Arquivos incluídos:
-- styles.css: nova identidade visual creme, areia e terracota, com modo claro/escuro e ajustes responsivos.
-- index.html: arquivo HTML principal compatível com os IDs e formulários usados pelo app.js atual.
-- sw.js: atualização da versão do cache para forçar o carregamento dos novos arquivos.
+Arquivos:
+- styles.css: substitui o CSS atual (layout novo creme/terracota, responsivo e modo escuro).
+- sw.js: substitui o service worker e atualiza o cache.
+- dashboard.js: novo arquivo; adiciona o dashboard, indicadores e destaque da próxima viagem.
+
+INSTALAÇÃO NO GITHUB:
+1. No repositório travel-planner, substitua styles.css pelo arquivo deste pacote.
+2. Substitua sw.js pelo arquivo deste pacote.
+3. Use Add file > Upload files para adicionar dashboard.js na raiz do repositório.
+4. Não substitua nem edite index.html ou app.js.
+5. Faça commit na branch main.
 
 IMPORTANTE:
-1. Faça primeiro um backup dos dados pelo botão Backup no aplicativo.
-2. Substitua index.html e styles.css pelos arquivos deste pacote.
-3. Substitua sw.js pelo arquivo incluído.
-4. Mantenha o app.js atual sem alterações. O código de dados e formulários permanece compatível.
-5. Faça commit no GitHub e aguarde a publicação do GitHub Pages.
-6. No iPhone, feche o PWA e abra novamente. Se necessário, abra o site no Safari e atualize a página.
-
-Esta entrega é uma reformulação visual da estrutura existente; não adiciona ainda os módulos de IA, mapa interativo ou sincronização online.
+- O dashboard.js é carregado pelo service worker ao abrir a página; por isso não é necessário editar index.html.
+- Os dados continuam em localStorage com a chave travelPlanner.v1.
+- Faça um backup JSON pelo app antes de atualizar.
+- Depois do commit, abra o app no Safari e atualize. Se usar o ícone instalado, feche-o completamente e abra novamente.
